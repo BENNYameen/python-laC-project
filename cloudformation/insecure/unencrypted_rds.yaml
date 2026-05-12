@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Fixture — RDS storage not encrypted at rest (unencrypted storage KPI overlap).
+Resources:
+  BadDbSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Fixture subnet group for unencrypted RDS
+      SubnetIds:
+        - subnet-replace-me-001
+        - subnet-replace-me-002
+
+  BadUnencryptedRDS:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Delete
+    Properties:
+      DBInstanceIdentifier: whitebox-fixture-unencrypted-rds
+      AllocatedStorage: 20
+      DBInstanceClass: db.t3.micro
+      Engine: mysql
+      MasterUsername: admin
+      MasterUserPassword: replace-me-invalid-for-real-use
+      StorageEncrypted: false
+      VPCSecurityGroups:
+        - sg-replace-me
+      DBSubnetGroupName: !Ref BadDbSubnetGroup
+      BackupRetentionPeriod: 0

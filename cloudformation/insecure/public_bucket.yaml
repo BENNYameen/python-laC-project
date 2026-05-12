@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: |
+  Fixture — public-read S3 bucket (public storage / lax ACL semantics).
+Resources:
+  BadPublicBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: whitebox-fixture-cfn-public-bucket
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+      Tags:
+        - Key: Purpose
+          Value: whitebox-fixture-public-bucket-cfn
+
+  BadBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BadPublicBucket
+      PolicyDocument:
+        Statement:
+          - Sid: PublicReadFixture
+            Effect: Allow
+            Principal: '*'
+            Action: 's3:GetObject'
+            Resource: !Sub '${BadPublicBucket.Arn}/*'

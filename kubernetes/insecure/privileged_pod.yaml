@@ -1,0 +1,14 @@
+---
+# Fixture — privileged Pod (privileged container KPI).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-privileged-pod
+  labels:
+    app: whitebox-privileged-fixture
+spec:
+  containers:
+    - name: main
+      image: nginx:latest
+      securityContext:
+        privileged: true

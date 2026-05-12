@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: |
+  Fixture — tightened baseline stack (minimal resources; scanners should trend
+  toward zero or substantially fewer HIGH issues than insecure fixtures).
+Resources:
+  GoodVpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.251.0.0/16
+      Tags:
+        - Key: Name
+          Value: whitebox-fixture-vpc-secure-cfn
+
+  GoodSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Fixture restricted SSH ingress
+      VpcId: !Ref GoodVpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 10.0.0.0/8
+
+  GoodEncryptedBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true

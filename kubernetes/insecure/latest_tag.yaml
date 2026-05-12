@@ -1,0 +1,12 @@
+---
+# Fixture — `latest` image tag policy violation overlap (multiple scanners).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-latest-tag-pod
+spec:
+  containers:
+    - name: app
+      image: docker.io/library/alpine:latest
+    - name: sidecar
+      image: gcr.io/google-containers/busybox:latest

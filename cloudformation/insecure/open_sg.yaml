@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Fixture — security group allowing SSH from 0.0.0.0/0 (open firewall overlap with Terraform/K8s tests).
+Resources:
+  BadVpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.250.0.0/16
+      Tags:
+        - Key: Name
+          Value: whitebox-fixture-vpc-open-sg
+
+  BadSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Fixture open SSH from internet
+      VpcId: !Ref BadVpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+          Description: fixture-overlap-cfn-open-ssh-world

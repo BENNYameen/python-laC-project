@@ -1,0 +1,25 @@
+---
+# Baseline "secure" workload — restricted securityContext and pinned digest-style tag pattern.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-restricted-pod
+  labels:
+    app: whitebox-restricted-fixture
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: web
+      image: public.ecr.aws/docker/library/nginx:1.25-alpine-slim
+      ports:
+        - containerPort: 8080
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL

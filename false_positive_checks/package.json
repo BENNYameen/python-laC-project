@@ -1,0 +1,6 @@
+{
+  "name": "not-iac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Non-IaC fixture — detector must not classify entire repo as IaC from this file alone."
+}

@@ -1,0 +1,11 @@
+---
+# Fixture — host networking (elevated blast radius vs default Pod network).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-host-network-pod
+spec:
+  hostNetwork: true
+  containers:
+    - name: net
+      image: nginx:1.25-alpine

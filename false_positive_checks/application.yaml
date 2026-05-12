@@ -1,0 +1,6 @@
+# Spring-style application config (NOT Kubernetes). Fingerprint tests should ignore.
+server:
+  port: 8080
+spring:
+  application:
+    name: not-a-k8s-manifest
