@@ -2,19 +2,6 @@
 # Scanner overlap: typically flagged by Checkov (e.g. CKV_AWS_24-style),
 # tfsec (AWS009 / similar), and KICS AWS security-group rules.
 
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = ">= 5.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = "us-east-1"
-}
-
 resource "aws_security_group" "bad_sg_open_ssh" {
   name        = "fixture-bad-open-ssh"
   description = "Fixture: unrestricted SSH ingress"

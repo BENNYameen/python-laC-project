@@ -1,4 +1,4 @@
-# whitebox-iac-python-test
+# whitebox-iac-testbed
 
 Deliberately vulnerable **and** deliberately **safe** Infrastructure-as-Code (IaC) fixtures plus a minimal **Python** service for end-to-end validation of detection, planning, scanner execution, parser normalization, canonical aggregation, scoring, deduplication, and evidence persistence.
 
@@ -21,7 +21,7 @@ Deliberately vulnerable **and** deliberately **safe** Infrastructure-as-Code (Ia
 ## Python app
 
 ```bash
-cd /path/to/whitebox-iac-python-test
+cd /path/to/whitebox-iac-testbed
 python -m venv .venv && source .venv/bin/activate
 pip install -r app/requirements.txt
 pytest tests/
@@ -31,8 +31,8 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 Docker:
 
 ```bash
-docker build -t whitebox-iac-python-test .
-docker run --rm -p 8000:8000 whitebox-iac-python-test
+docker build -t whitebox-iac-testbed .
+docker run --rm -p 8000:8000 whitebox-iac-testbed
 ```
 
 ## Multi-scanner overlap

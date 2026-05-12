@@ -1,18 +1,5 @@
 # Baseline "secure" fixture — restricted ingress, no 0.0.0.0/0 on admin ports.
 
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = ">= 5.0"
-    }
-  }
-}
-
-provider "aws" {
-  region = "us-east-1"
-}
-
 resource "aws_security_group" "good_sg_restricted" {
   name        = "fixture-good-restricted-ssh"
   description = "Fixture: SSH only from RFC1918 private ranges"
